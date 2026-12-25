@@ -24,7 +24,7 @@ Servers without rotating sessions work too, but there you have to sign in again 
 
 ## Working on it
 
-`project.yml` is the source of truth for `Metrix.xcodeproj`; run `xcodegen generate` after changing it. New files under `App/`, `AppTests/` and `UITests/` show up in Xcode by themselves.
+`CLAUDE.md` has the rules for changing and releasing the app. `project.yml` is the source of truth for `Metrix.xcodeproj`; run `xcodegen generate` after changing it. New files under `App/`, `AppTests/` and `UITests/` show up in Xcode by themselves.
 
 ```sh
 xcodebuild test -project Metrix.xcodeproj -scheme Metrix -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath .build/xcode
