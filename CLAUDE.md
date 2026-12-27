@@ -13,6 +13,7 @@ These rules come from Snowdoku (`github.com/snowskeleton/snowdoku`, `CLAUDE.md`)
 | `AppTests/` | Logic tests (`MetrixTests`). `LiveServerTests` is skipped unless a server is named; see the README. |
 | `UITests/` | `MetrixUITests`, against a real server; also skipped by default. |
 | `Notes/` | Build notes, one file per change. |
+| `Scripts/` | The logic test runner, build notes, and the nightly TestFlight build (`Scripts/nightly/`). |
 | `project.yml` | The XcodeGen spec `Metrix.xcodeproj` is generated from. Both are committed. |
 
 `App/`, `AppTests/` and `UITests/` are synced folders, so new files show up in Xcode by themselves.
@@ -39,14 +40,16 @@ These rules come from Snowdoku (`github.com/snowskeleton/snowdoku`, `CLAUDE.md`)
 ```bash
 xcodebuild -project Metrix.xcodeproj -scheme Metrix -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath .build/xcode build
 
-# Logic tests: run these before anything lands on dev
-xcodebuild test -project Metrix.xcodeproj -scheme Metrix -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath .build/xcode -only-testing:MetrixTests
+# Logic tests: run these before anything lands on dev (--post reports them on the PR)
+Scripts/tests.sh
 ```
 
 ## Branches
 
-- **`dev`** is where work lands, and what TestFlight builds are cut from. Commit to it directly, or merge a feature branch through a PR.
-- **`main`** is for App Store releases. Once the app is in the App Store it sits on the latest `v*` tag and only ever fast-forwards, to the commit of the next App Store build. Never commit features to it.
+- **`dev`** (the default branch) is where work lands, and what TestFlight builds are cut from. Commit to it directly, or merge a feature branch through a PR. The ruleset "dev: CI before merging" requires two checks before a PR merges; the user (admin) can bypass it, which covers direct pushes:
+  - **Build notes** (`.github/workflows/ci.yml`, automatic): the PR adds a valid note file.
+  - **Logic tests**, a commit status that `Scripts/tests.sh --post` posts from a clean, pushed checkout. Any new push needs it again. GitHub runs no tests itself. The repo is public, so never give a self-hosted runner a `pull_request` trigger.
+- **`main`** is for App Store releases. Once the app is in the App Store it sits on the latest `v*` tag and only ever fast-forwards, to the commit of the next App Store build. The ruleset "main: App Store releases only" blocks everything else except by the admin. Never commit features to it.
 - **Feature branches** (`claude/*` and others) start from `dev` and come back through a PR. Work on them in a git worktree, not the main checkout. Get the logic tests passing on the PR's head, then stop: **the user says when to merge.**
 - **`phone`**, when the user wants to try unmerged work on a device, is `dev` plus those feature branches merged on top. It's throwaway: rebuilt from `origin/dev` and force-pushed, never merged anywhere. Tell the user which branches it holds.
 - **Hotfixes** for the live version branch off `main` (`hotfix/<what>`), ship, then merge back into `dev`.
@@ -57,22 +60,17 @@ xcodebuild test -project Metrix.xcodeproj -scheme Metrix -destination 'platform=
 The app is "Metrix: Open Source Analytics" in App Store Connect, bundle ID `net.snowskeleton.metrix`. Use the **app-store-connect** skill for the API and its keys.
 
 - **Versions** (`MARKETING_VERSION` in `project.yml`): it starts at 0.0. **Always ask the user before changing it**, for TestFlight or for an App Store release.
-- **Build numbers** (`CURRENT_PROJECT_VERSION` in `project.yml`): this is the number of the *next* build to upload, so an archive the user makes in Xcode is right too. After each upload, raise it by one. Numbers are never reused and never reset, not even for a new version. No need to ask.
-- **Tags**: every uploaded build gets an annotated tag `build-<N>` on the commit it was built from, pushed right away. The build that ships to the App Store also gets `v<version>`. Never move or delete these tags.
+- **Build numbers** are the `N` of the `build-<N>` tag a build is made from, passed to the archive as `CURRENT_PROJECT_VERSION`; the number in `project.yml` is only for local builds and isn't bumped. The next one is one more than the highest number among the tags and App Store Connect's builds (the user sometimes uploads from Xcode). Numbers are never reused and never reset, not even for a new version. No need to ask.
+- **Tags**: every uploaded build gets an annotated tag `build-<N>` on the commit it was built from. The build that ships to the App Store also gets `v<version>`. The ruleset "Shipped build tags" keeps them from being moved or deleted, so a mistaken build gets the next number, never a re-tag.
 
-To make a TestFlight build:
+**Nightly builds** run on nugget (the Mac mini), with no GitHub Actions. At 4:00, an hour after Snowdoku's, the launchd job `net.snowskeleton.metrix-nightly` runs `~/.metrix-nightly/launch.sh`, which updates its own clone (`~/.metrix-nightly/repo`, never a working checkout) to `origin/dev` and runs that commit's `Scripts/nightly/nightly.sh`. That uploads the newest `build-*` tag if App Store Connect doesn't have it; then, if `dev` has commits since that tag, it runs the logic tests, merges the note files, tags `build-<N>`, pushes the tag and runs `upload.sh`. If nugget is off, there's no build that night. Changes to `nightly.sh` or `upload.sh` on `dev` apply the next night; only a change to `launch.sh`, `dashboard.py` or a plist needs `Scripts/nightly/install.sh` again.
 
-1. Start from a clean, pushed `dev` with the logic tests passing. Check App Store Connect and the tags that `CURRENT_PROJECT_VERSION` hasn't been used; the user sometimes uploads from Xcode.
-2. Write the notes: `python3 Scripts/build_notes.py build-<N-1> > <file>`. If a change is missing its note, add the file on `dev` first.
-3. Archive, then export, which also uploads (`ExportOptions.plist`). Put the archive and export in `.build/release/`. Both take the API key flags from the app-store-connect skill; the export needs the Admin key, because the App Manager key fails with "Cloud signing permission error".
-   ```bash
-   xcodebuild archive -project Metrix.xcodeproj -scheme Metrix -destination 'generic/platform=iOS' -archivePath .build/release/Metrix.xcarchive -allowProvisioningUpdates <key flags>
-   xcodebuild -exportArchive -archivePath .build/release/Metrix.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath .build/release/export -allowProvisioningUpdates <Admin key flags>
-   ```
-4. Tag `build-<N>` with the notes as the message (subject `TestFlight build <N> (<version>)`, a blank line, then the notes) and push the tag.
-5. Wait for `processingState` to be `VALID`, then set What to Test (the build's `betaBuildLocalizations`) from the notes, without the `Internal:` section. The "Internal" group gets every build automatically.
-6. Raise `CURRENT_PROJECT_VERSION`, regenerate and push.
+`upload.sh` archives, uploads with `ExportOptions.plist`, waits for processing and sets What to Test: the tag's notes without `Internal:`, then the `New:` lines of earlier builds (`compose_notes.py`). The "Internal" group gets every build automatically. The Admin API key comes from Bitwarden for each run through `Scripts/nightly/with-asc-key.sh`, which shares Snowdoku's `~/.config/snowdoku/asc.env`.
+
+**Checking on a nightly**: `~/Library/Logs/metrix-nightly/status` is one line, the last result (`skipped`, `uploaded build-<N>`, `failed <step>` or `error: ...`). `nightly.log` next to it has the full output, and xcodebuild's logs are in `~/Library/Caches/metrix-nightly/upload-<N>/`. `~/.metrix-nightly/launch.sh --dry-run` checks git, `gh` and the key without building (it prints to `nightly.log`). The user's view is **Metrix builds** on nugget's Desktop, a page `dashboard.py` rewrites every minute.
+
+**To make a build now** instead of waiting: `launchctl kickstart gui/$(id -u)/net.snowskeleton.metrix-nightly` on nugget does exactly what the nightly does.
 
 **Ask first** before sending a build to external testers, submitting for review or releasing.
 
-Not set up here, unlike Snowdoku: nightly builds, CI, required checks on PRs, and an external tester group.
+Not set up here, unlike Snowdoku: an external tester group, a GitHub runner for the tests, and the GitHub fallback for uploads.
