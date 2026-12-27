@@ -1,6 +1,6 @@
 import Foundation
 
-enum Granularity: String, Sendable {
+enum Granularity: String, Codable, Sendable {
     case hour, day, month
 
     var component: Calendar.Component {

@@ -3,10 +3,11 @@ import SwiftUI
 /// The tabs for one app. Switching apps starts each tab over, so no screen shows another app's data.
 struct MainTabs: View {
     let app: MetrixApp
-    @State private var selection = MainTab.dashboard
+    @Environment(Workspace.self) private var workspace
 
     var body: some View {
-        TabView(selection: $selection) {
+        @Bindable var workspace = workspace
+        TabView(selection: $workspace.tab) {
             Tab("Dashboard", systemImage: "chart.bar.xaxis", value: .dashboard) {
                 NavigationStack { DashboardView(app: app) }
                     .id(app.id)

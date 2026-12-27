@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// Whether someone is signed in, and as whom.
 @Observable @MainActor
@@ -34,6 +35,7 @@ final class AccountStore {
         try store.save(new)
         expired = nil
         begin(new)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Ends the session on the server, then forgets it here. Throws, still signed in, when the server can't be reached.
@@ -54,7 +56,10 @@ final class AccountStore {
         session = nil
         await ending?.end()
         // A sign-in may have happened while waiting.
-        if credentials == nil { store.clear() }
+        if credentials == nil {
+            store.clear()
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     /// Ignores a late answer about a sign-in that has already been replaced.

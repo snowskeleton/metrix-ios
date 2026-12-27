@@ -44,6 +44,9 @@ struct SignedInView: View {
         .newAppAlert(isPresented: $isCreatingApp)
         .environment(workspace)
         .task { await workspace.loadApps() }
+        .onOpenURL { url in
+            if let link = StatsLink(url) { workspace.open(link) }
+        }
         .sheet(isPresented: $isShowingSettings) {
             SettingsView()
         }

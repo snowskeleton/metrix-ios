@@ -6,7 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3CC8007C6CC1FA03D168007A /* MetrixWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E68EE7B7519CD0719E3C2309 /* MetrixWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		1F4F193B3AED1FE434A3FBE3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7FD69A15BFE2FECC59E7521B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 33BBC5B01E4B0D8EB79ADCFD;
+			remoteInfo = MetrixWidgets;
+		};
 		F6822FB1313EAC6AA2E7B779 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7FD69A15BFE2FECC59E7521B /* Project object */;
@@ -23,10 +34,25 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		5C2B0A313FDFBB562FD5FE88 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3CC8007C6CC1FA03D168007A /* MetrixWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		3CCCC586AD38BD1D32887E18 /* MetrixTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MetrixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A73821056874A59964A5121 /* MetrixUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MetrixUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		84AF811E090663C18F9AEAB4 /* Metrix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Metrix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E68EE7B7519CD0719E3C2309 /* MetrixWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MetrixWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -57,6 +83,24 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		9F6BAF63C82D7DB8DE1566A5 /* Core */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		F5410CA6D5DB94A66F391003 /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
@@ -66,6 +110,7 @@
 				84AF811E090663C18F9AEAB4 /* Metrix.app */,
 				3CCCC586AD38BD1D32887E18 /* MetrixTests.xctest */,
 				7A73821056874A59964A5121 /* MetrixUITests.xctest */,
+				E68EE7B7519CD0719E3C2309 /* MetrixWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -75,7 +120,9 @@
 			children = (
 				99E5E72FFBE3ADFCB9357842 /* App */,
 				22366B866C95DBA5A3D1C4CA /* AppTests */,
+				9F6BAF63C82D7DB8DE1566A5 /* Core */,
 				77B478FE61DFD500D9A3EBFD /* UITests */,
+				F5410CA6D5DB94A66F391003 /* Widgets */,
 				F978A4EE9BE77C00A1241542 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -83,6 +130,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		33BBC5B01E4B0D8EB79ADCFD /* MetrixWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 92EBAB3BA4C0D46567B14A08 /* Build configuration list for PBXNativeTarget "MetrixWidgets" */;
+			buildPhases = (
+				3CF8D3AF924CF3F0EE825E3C /* Sources */,
+				881EFC9841F433A02F61E644 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9F6BAF63C82D7DB8DE1566A5 /* Core */,
+				F5410CA6D5DB94A66F391003 /* Widgets */,
+			);
+			name = MetrixWidgets;
+			packageProductDependencies = (
+			);
+			productName = MetrixWidgets;
+			productReference = E68EE7B7519CD0719E3C2309 /* MetrixWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		374C2EE68F60A7FAF6B21591 /* MetrixTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 062CD0A5ADF47D081BEEF929 /* Build configuration list for PBXNativeTarget "MetrixTests" */;
@@ -111,13 +180,16 @@
 			buildPhases = (
 				26D8BB321130AE9F68838579 /* Sources */,
 				94B2B86B7BD98C480E40D2A6 /* Resources */,
+				5C2B0A313FDFBB562FD5FE88 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				08C5EF08BB529C7324489C8C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				99E5E72FFBE3ADFCB9357842 /* App */,
+				9F6BAF63C82D7DB8DE1566A5 /* Core */,
 			);
 			name = Metrix;
 			packageProductDependencies = (
@@ -157,6 +229,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
+					33BBC5B01E4B0D8EB79ADCFD = {
+						DevelopmentTeam = PK7HCG46US;
+						ProvisioningStyle = Automatic;
+					};
 					374C2EE68F60A7FAF6B21591 = {
 						DevelopmentTeam = PK7HCG46US;
 						ProvisioningStyle = Automatic;
@@ -187,6 +263,7 @@
 			projectRoot = "";
 			targets = (
 				64A2A51ACF8B313F245945ED /* Metrix */,
+				33BBC5B01E4B0D8EB79ADCFD /* MetrixWidgets */,
 				374C2EE68F60A7FAF6B21591 /* MetrixTests */,
 				FD0CDA715A2871447B8C370C /* MetrixUITests */,
 			);
@@ -194,6 +271,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		881EFC9841F433A02F61E644 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		94B2B86B7BD98C480E40D2A6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -225,6 +309,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3CF8D3AF924CF3F0EE825E3C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		711B4E783FBDE3D095D16EE6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -242,6 +333,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		08C5EF08BB529C7324489C8C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 33BBC5B01E4B0D8EB79ADCFD /* MetrixWidgets */;
+			targetProxy = 1F4F193B3AED1FE434A3FBE3 /* PBXContainerItemProxy */;
+		};
 		471F290F1077FCA8584C58D0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 64A2A51ACF8B313F245945ED /* Metrix */;
@@ -260,8 +356,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Metrix.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -275,10 +371,29 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = net.snowskeleton.metrix;
 				PRODUCT_NAME = Metrix;
 				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		90472F235141262452908782 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Metrix.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Metrix;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.snowskeleton.metrix.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -339,8 +454,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Metrix.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -354,10 +469,29 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = net.snowskeleton.metrix;
 				PRODUCT_NAME = Metrix;
 				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BD9EEF935FFE50618D7ECC95 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Metrix.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Metrix;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.snowskeleton.metrix.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -398,6 +532,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = PK7HCG46US;
@@ -419,6 +554,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -483,6 +619,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = PK7HCG46US;
@@ -498,6 +635,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -534,6 +672,15 @@
 			buildConfigurations = (
 				C297FADAE631C733C6E13D9E /* Debug */,
 				FD28212841AFBA1A71DBC167 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		92EBAB3BA4C0D46567B14A08 /* Build configuration list for PBXNativeTarget "MetrixWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90472F235141262452908782 /* Debug */,
+				BD9EEF935FFE50618D7ECC95 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

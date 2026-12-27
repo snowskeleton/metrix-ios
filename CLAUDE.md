@@ -8,7 +8,9 @@ These rules come from Snowdoku (`github.com/snowskeleton/snowdoku`, `CLAUDE.md`)
 
 | Path | What |
 |---|---|
-| `App/` | The app, in feature folders (`API/`, `Account/`, `Dashboard/`, `Errors/`, `Manage/`, `Model/`, `Root/` and so on). One type per file. |
+| `App/` | The app, in feature folders (`Account/`, `Dashboard/`, `Errors/`, `Manage/`, `Root/` and so on). One type per file. |
+| `Core/` | What the app and the widgets share: the API client, the model, the stored sign-in. Built into both. |
+| `Widgets/` | The widget extension (`MetrixWidgets`). It reads the app's token from the Keychain and must never renew it: that would sign the app out. |
 | `App/AppIcon.icon/` | The app icon, an Icon Composer file. `assets/icon.png` and `assets/icon-dark.png` (the README's logo) are rendered from it, so export them again with `ictool` when it changes. |
 | `AppTests/` | Logic tests (`MetrixTests`). `LiveServerTests` is skipped unless a server is named; see the README. |
 | `UITests/` | `MetrixUITests`, against a real server; also skipped by default. |
@@ -16,7 +18,7 @@ These rules come from Snowdoku (`github.com/snowskeleton/snowdoku`, `CLAUDE.md`)
 | `Scripts/` | The logic test runner, build notes, and the nightly TestFlight build (`Scripts/nightly/`). |
 | `project.yml` | The XcodeGen spec `Metrix.xcodeproj` is generated from. Both are committed. |
 
-`App/`, `AppTests/` and `UITests/` are synced folders, so new files show up in Xcode by themselves.
+`App/`, `Core/`, `Widgets/`, `AppTests/` and `UITests/` are synced folders, so new files show up in Xcode by themselves.
 
 ## Ground rules from the user
 

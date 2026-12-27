@@ -1,7 +1,8 @@
 import Foundation
 import Security
 
-/// Keeps the credentials in the Keychain, on this device only.
+/// Keeps the credentials in the Keychain, on this device only. The widgets read them too: both have the app's own
+/// Keychain group in `Metrix.entitlements`.
 struct CredentialStore: Sendable {
     var service = "net.snowskeleton.metrix.credentials"
 
@@ -10,10 +11,17 @@ struct CredentialStore: Sendable {
     }
 
     func load() -> Credentials? {
+        try? read()
+    }
+
+    /// Nil when nobody is signed in. Throws when that can't be told, such as before the first unlock after a restart.
+    func read() throws -> Credentials? {
         var query = base
         query[kSecReturnData] = true
         var result: CFTypeRef?
-        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess, let data = result as? Data else { return nil }
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data = result as? Data else { throw KeychainError(status: status) }
         return try? JSONDecoder().decode(Credentials.self, from: data)
     }
 

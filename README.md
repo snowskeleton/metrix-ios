@@ -11,6 +11,7 @@ An iPhone and iPad app for a [Metrix](https://github.com/snowskeleton/Metrix) an
 
 - **Read:** dashboard with filters, live view, sessions, errors and event properties.
 - **Edit:** create, rename and delete apps, replace an app's key, manage its feature flags and members. The app only offers what your role on the server allows.
+- **Widgets:** Activity shows one metric with its chart, on the Home Screen and Lock Screen. Overview shows the dashboard's four numbers. Each widget has its own app and period.
 
 User accounts, API tokens, the audit log and exports are on the server's website.
 
@@ -20,11 +21,13 @@ You sign in once, with the server's address and your email and password. The pas
 
 A new token is saved before it's first used, and the server accepts the old one until then, so a dropped connection can't sign you out. If you lose the device, change your password on the website; that ends all your sessions.
 
+The widgets read the same token from the Keychain but never renew it, so they don't extend the session.
+
 Servers without rotating sessions work too, but there you have to sign in again every 30 days.
 
 ## Working on it
 
-`CLAUDE.md` has the rules for changing and releasing the app. `project.yml` is the source of truth for `Metrix.xcodeproj`; run `xcodegen generate` after changing it. New files under `App/`, `AppTests/` and `UITests/` show up in Xcode by themselves.
+`CLAUDE.md` has the rules for changing and releasing the app. `project.yml` is the source of truth for `Metrix.xcodeproj`; run `xcodegen generate` after changing it. New files under `App/`, `Core/`, `Widgets/`, `AppTests/` and `UITests/` show up in Xcode by themselves.
 
 ```sh
 xcodebuild test -project Metrix.xcodeproj -scheme Metrix -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath .build/xcode

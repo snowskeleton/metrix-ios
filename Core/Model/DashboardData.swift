@@ -1,6 +1,6 @@
 import Foundation
 
-struct DashboardData: Sendable {
+struct DashboardData: Codable, Equatable, Sendable {
     let metrics: KeyMetricsComparison
     let stats: [PeriodStat]
     let range: DateInterval

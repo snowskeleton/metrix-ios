@@ -1,4 +1,4 @@
-struct KeyMetrics: Decodable, Equatable, Sendable {
+struct KeyMetrics: Codable, Equatable, Sendable {
     let dailyUsers: Double
     let sessions: Double
     let events: Double

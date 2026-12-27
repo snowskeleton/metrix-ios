@@ -18,6 +18,17 @@ enum Period: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// For where there's no room for the full name.
+    var shortTitle: String {
+        switch self {
+        case .day: "24h"
+        case .week: "7d"
+        case .month: "30d"
+        case .quarter: "90d"
+        case .year: "12mo"
+        }
+    }
+
     private var days: Double {
         switch self {
         case .day: 1

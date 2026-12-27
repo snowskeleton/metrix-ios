@@ -13,6 +13,9 @@ settings:
     SWIFT_VERSION: "6.0"
     DEVELOPMENT_TEAM: PK7HCG46US
     CODE_SIGN_STYLE: Automatic
+    # The app and its widgets must carry the same version.
+    MARKETING_VERSION: "0.0"
+    CURRENT_PROJECT_VERSION: "2"
 targets:
   Metrix:
     type: application
@@ -21,15 +24,18 @@ targets:
       # Synced folder: files added under App/ show up in Xcode without regenerating.
       - path: App
         type: syncedFolder
+      - path: Core
+        type: syncedFolder
+    dependencies:
+      - target: MetrixWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: net.snowskeleton.metrix
         PRODUCT_NAME: Metrix
-        MARKETING_VERSION: "0.0"
-        CURRENT_PROJECT_VERSION: "2"
         GENERATE_INFOPLIST_FILE: YES
         # Allows plain http to local addresses only, for a server run with `wrangler dev`.
         INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: Metrix.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_KEY_CFBundleDisplayName: Metrix
@@ -40,6 +46,25 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_PREVIEWS: YES
+  MetrixWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        type: syncedFolder
+      - path: Core
+        type: syncedFolder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.snowskeleton.metrix.widgets
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Widgets-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Metrix
+        # The same file as the app's, so the widgets can read the sign-in from the Keychain.
+        CODE_SIGN_ENTITLEMENTS: Metrix.entitlements
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
   MetrixTests:
     type: bundle.unit-test
     platform: iOS

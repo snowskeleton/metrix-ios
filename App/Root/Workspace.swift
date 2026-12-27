@@ -11,6 +11,7 @@ final class Workspace {
     private(set) var me: Me?
     private(set) var errorMessage: String?
     var filters = Filters()
+    var tab = MainTab.dashboard
     var selectedAppID: String? {
         didSet { defaults.set(selectedAppID, forKey: Self.selectionKey) }
     }
@@ -33,6 +34,15 @@ final class Workspace {
 
     var canCreateApps: Bool {
         me?.globalPermissions.contains("apps:create") ?? false
+    }
+
+    /// Shows the numbers a tapped widget showed.
+    func open(_ link: StatsLink) {
+        // Before the apps have loaded any id will do: loading them replaces one that isn't there.
+        guard apps?.contains(where: { $0.id == link.appID }) ?? true else { return }
+        selectedAppID = link.appID
+        filters = Filters(period: link.period)
+        tab = .dashboard
     }
 
     func createApp(named name: String) async throws {

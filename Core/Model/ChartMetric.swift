@@ -1,4 +1,4 @@
-enum ChartMetric: String, CaseIterable, Identifiable {
+enum ChartMetric: String, CaseIterable, Identifiable, Sendable {
     case users = "Users"
     case sessions = "Sessions"
     case events = "Events"

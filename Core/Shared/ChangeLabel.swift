@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ChangeLabel: View {
     let change: Change
+    var font = Font.subheadline
 
     var body: some View {
         HStack(spacing: 4) {
@@ -18,7 +19,7 @@ struct ChangeLabel: View {
                 Text(amount, format: .percent.precision(.fractionLength(0)))
             }
         }
-        .font(.subheadline)
+        .font(font)
         .foregroundStyle(color)
     }
 
