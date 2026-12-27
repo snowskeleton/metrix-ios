@@ -1,0 +1,43 @@
+# Checks that a pull request adds a valid build note file. Required to merge
+# into dev, along with the commit status "Logic tests", which a Mac posts after
+# Scripts/tests.sh --post passes there. GitHub runs no tests itself.
+#
+# No secrets, and only GitHub's own runners: the repo is public, so a fork's PR
+# must never reach a self-hosted Mac.
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every PR adds a note file (Notes/README.md); the nightly build's notes are
+  # merged from them.
+  notes:
+    name: Build notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Check the PR's note files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          files=$(git diff --name-only --diff-filter=A "$BASE"...HEAD -- 'Notes/*.md' | grep -v '^Notes/README\.md$' || true)
+          if [[ -z "$files" ]]; then
+            echo "::error::This PR adds no note file. Add Notes/<date>-<slug>.md (see Notes/README.md); an Internal: line is enough for work users can't see."
+            exit 1
+          fi
+          echo "$files"
+          python3 -I Scripts/build_notes.py --check $files
